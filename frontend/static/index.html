@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Chess Boss Rush</title>
+    <link rel="stylesheet" href="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.css">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="app">
+
+    <!-- Экран авторизации -->
+    <div id="auth-screen" class="screen">
+        <h1>♟ Chess Boss Rush</h1>
+        <input id="username" placeholder="Логин">
+        <input id="password" type="password" placeholder="Пароль">
+        <div style="text-align:center">
+            <button id="btn-register">Регистрация</button>
+            <button id="btn-login">Войти</button>
+        </div>
+        <p id="auth-msg"></p>
+    </div>
+
+    <!-- Экран выбора босса -->
+    <div id="boss-select" class="screen">
+        <div class="user-bar">
+            <span id="user-label"></span>
+            <button id="btn-logout">Выйти</button>
+        </div>
+        <h1>Выбери босса</h1>
+        <p>Спидран: победи бота на скорость!</p>
+        <div class="boss-grid">
+            <button class="boss" data-elo="500">500</button>
+            <button class="boss" data-elo="1000">1000</button>
+            <button class="boss" data-elo="1500">1500</button>
+            <button class="boss" data-elo="2000">2000</button>
+            <button class="boss" data-elo="2500">2500</button>
+        </div>
+        <div id="active-games"></div>
+        <div id="speedrun-list"></div>
+    </div>
+
+    <!-- Игровой экран -->
+    <div id="game-screen" class="screen">
+        <h1 id="game-title">Игра</h1>
+        <div id="timer">⏱ 0.0 сек</div>
+        <div id="board" style="width: 400px; margin: 20px auto;"></div>
+        <p id="game-status"></p>
+        <p id="premoves"></p>
+        <div class="game-actions">
+            <button id="btn-back">← Назад</button>
+            <button id="btn-resign" class="btn-danger">Сдаться</button>
+        </div>
+    </div>
+
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

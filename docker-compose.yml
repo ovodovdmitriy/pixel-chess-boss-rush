@@ -1,0 +1,142 @@
+services:
+  # ===== FRONTEND =====
+  frontend:
+    build: ./frontend
+    container_name: chess-frontend
+    ports:
+      - "8080:80"    
+    networks:
+      - frontend_net
+    depends_on:
+      - main
+
+  # ===== MAIN BACKEND =====
+  main:
+    build: ./main
+    container_name: chess-main
+    expose:
+      - "8000"           
+    environment:
+      - DATABASE_URL=postgresql://chess:chess@postgres:5432/chess
+      - REDIS_URL=redis://redis:6379/0
+      - RABBITMQ_URL=amqp://chess:chess@rabbitmq:5672/
+      - ENGINE_URL=http://engine:8001
+      - JWT_SECRET=${JWT_SECRET}
+    networks:
+      - frontend_net
+      - backend_net
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      engine:
+        condition: service_started
+
+  # ===== ENGINE (Stockfish) =====
+  engine:
+    build: ./engine
+    container_name: chess-engine
+    expose:
+      - "8001"
+    networks:
+      - backend_net      
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  # ===== POSTGRES =====
+  postgres:
+    image: postgres:16-alpine
+    container_name: chess-postgres
+    environment:
+      POSTGRES_USER: chess
+      POSTGRES_PASSWORD: chess
+      POSTGRES_DB: chess
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - backend_net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U chess"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # ===== REDIS =====
+  redis:
+    image: redis:7-alpine
+    container_name: chess-redis
+    networks:
+      - backend_net
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  # ===== RABBITMQ =====
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    container_name: chess-rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: chess
+      RABBITMQ_DEFAULT_PASS: chess
+    networks:
+      - backend_net
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "check_port_connectivity"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  worker:
+    build: ./worker
+    container_name: chess-worker
+    environment:
+      - RABBITMQ_URL=amqp://chess:chess@rabbitmq:5672/
+      - PYTHONUNBUFFERED=1
+    networks:
+      - backend_net
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+        
+  backup:
+    image: prodrigestivill/postgres-backup-local:latest
+    container_name: chess-backup
+    restart: unless-stopped
+    environment:
+      - POSTGRES_HOST=postgres
+      - POSTGRES_DB=chess
+      - POSTGRES_USER=chess
+      - POSTGRES_PASSWORD=chess
+      - SCHEDULE=@daily
+      - BACKUP_KEEP_DAYS=7
+      - BACKUP_KEEP_WEEKS=4
+      - BACKUP_KEEP_MONTHS=6
+    volumes:
+      - ./backups:/backups
+    networks:
+      - backend_net
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+
+networks:
+  frontend_net:
+    driver: bridge
+  backend_net:
+    driver: bridge
+    internal: false   
+
+volumes:
+  pg_data:
