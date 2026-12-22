@@ -1,0 +1,11 @@
+fastapi==0.115.12
+uvicorn[standard]==0.34.2
+python-chess==1.999
+httpx==0.28.1
+sqlalchemy==2.0.40
+psycopg2-binary==2.9.10
+redis==5.2.1
+PyJWT==2.10.1
+python-multipart==0.0.20
+
+prometheus-client==0.21.1

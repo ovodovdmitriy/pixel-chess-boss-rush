@@ -1,0 +1,8 @@
+api.http.host: "0.0.0.0"
+api.http.port: 9600
+pipeline.workers: 2
+pipeline.ecs_compatibility: disabled
+queue.type: persisted
+queue.max_bytes: 256mb
+config.reload.automatic: false
+xpack.monitoring.enabled: false

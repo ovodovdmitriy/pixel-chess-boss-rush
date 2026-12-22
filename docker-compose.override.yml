@@ -1,0 +1,758 @@
+services:
+  secrets:
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+        labels: com.docker.compose.project,com.docker.compose.service
+  etcd1:
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+        labels: com.docker.compose.project,com.docker.compose.service
+  etcd2:
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+        labels: com.docker.compose.project,com.docker.compose.service
+  etcd3:
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+        labels: com.docker.compose.project,com.docker.compose.service
+  pg1:
+    tmpfs:
+      - "/tmp:rw,nosuid,nodev,mode=1777,size=64m"
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+        labels: com.docker.compose.project,com.docker.compose.service
+  pg2:
+    tmpfs:
+      - "/tmp:rw,nosuid,nodev,mode=1777,size=64m"
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+        labels: com.docker.compose.project,com.docker.compose.service
+  pg3:
+    tmpfs:
+      - "/tmp:rw,nosuid,nodev,mode=1777,size=64m"
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+        labels: com.docker.compose.project,com.docker.compose.service
+  data-proxy:
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+        labels: com.docker.compose.project,com.docker.compose.service
+  bootstrap:
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+        labels: com.docker.compose.project,com.docker.compose.service
+  rabbit1:
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+        labels: com.docker.compose.project,com.docker.compose.service
+  rabbit2:
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+        labels: com.docker.compose.project,com.docker.compose.service
+  rabbit3:
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+        labels: com.docker.compose.project,com.docker.compose.service
+  redis:
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+        labels: com.docker.compose.project,com.docker.compose.service
+  engine:
+    environment:
+      CHESS_METRICS_BIND: 0.0.0.0
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+        labels: com.docker.compose.project,com.docker.compose.service
+  fw1:
+    environment:
+      CHESS_FW_METRICS_BIND: 172.28.12.11
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+        labels: com.docker.compose.project,com.docker.compose.service
+  main1:
+    environment:
+      CHESS_METRICS_BIND: 172.28.12.11
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+        labels: com.docker.compose.project,com.docker.compose.service
+  fw2:
+    environment:
+      CHESS_FW_METRICS_BIND: 172.28.12.12
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+        labels: com.docker.compose.project,com.docker.compose.service
+  main2:
+    environment:
+      CHESS_METRICS_BIND: 172.28.12.12
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+        labels: com.docker.compose.project,com.docker.compose.service
+  worker:
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+        labels: com.docker.compose.project,com.docker.compose.service
+  backup:
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+        labels: com.docker.compose.project,com.docker.compose.service
+  frontend:
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+        labels: com.docker.compose.project,com.docker.compose.service
+  app-proxy:
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+        labels: com.docker.compose.project,com.docker.compose.service
+  modsecurity:
+    volumes:
+    - modsecurity_audit:/var/log/nginx
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+        labels: com.docker.compose.project,com.docker.compose.service
+  waf:
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+        labels: com.docker.compose.project,com.docker.compose.service
+  edge:
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+        labels: com.docker.compose.project,com.docker.compose.service
+  k6:
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+        labels: com.docker.compose.project,com.docker.compose.service
+  probe:
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+        labels: com.docker.compose.project,com.docker.compose.service
+  restore:
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+        labels: com.docker.compose.project,com.docker.compose.service
+  acl-probe:
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+        labels: com.docker.compose.project,com.docker.compose.service
+  rabbit-init:
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+        labels: com.docker.compose.project,com.docker.compose.service
+  waf-probe:
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+        labels: com.docker.compose.project,com.docker.compose.service
+  smoke:
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+        labels: com.docker.compose.project,com.docker.compose.service
+  monitor-secrets:
+    build:
+      context: ./monitoring
+    network_mode: none
+    command:
+    - python
+    - -u
+    - init.py
+    volumes:
+    - grafana_secrets:/grafana-secrets
+    - monitor_auth:/monitor-auth
+    - monitor_pg:/monitor-pg
+    - monitor_redis:/monitor-redis
+    - redis_secrets:/redis-secrets:ro
+    depends_on:
+      secrets:
+        condition: service_completed_successfully
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+        labels: com.docker.compose.project,com.docker.compose.service
+    security_opt:
+    - no-new-privileges:true
+  monitor-pg-init:
+    image: postgres:16-bookworm
+    entrypoint:
+    - /bin/sh
+    - /pg-init.sh
+    networks:
+    - dbclient
+    volumes:
+    - ./monitoring/pg-init.sh:/pg-init.sh:ro
+    - bootstrap_secrets:/run/bootstrap:ro
+    - monitor_pg:/run/monitor:ro
+    depends_on:
+      bootstrap:
+        condition: service_completed_successfully
+      monitor-secrets:
+        condition: service_completed_successfully
+    restart: on-failure
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+        labels: com.docker.compose.project,com.docker.compose.service
+  pg-exporter1:
+    image: quay.io/prometheuscommunity/postgres-exporter:v0.17.1
+    restart: unless-stopped
+    networks:
+    - pg
+    environment:
+      DATA_SOURCE_URI: 172.28.20.11:5432/chess?sslmode=disable
+      DATA_SOURCE_USER: chess_metrics
+      DATA_SOURCE_PASS_FILE: /run/monitor/password
+    volumes:
+    - monitor_pg:/run/monitor:ro
+    depends_on:
+      monitor-pg-init:
+        condition: service_completed_successfully
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+        labels: com.docker.compose.project,com.docker.compose.service
+  pg-exporter2:
+    image: quay.io/prometheuscommunity/postgres-exporter:v0.17.1
+    restart: unless-stopped
+    networks:
+    - pg
+    environment:
+      DATA_SOURCE_URI: 172.28.20.12:5432/chess?sslmode=disable
+      DATA_SOURCE_USER: chess_metrics
+      DATA_SOURCE_PASS_FILE: /run/monitor/password
+    volumes:
+    - monitor_pg:/run/monitor:ro
+    depends_on:
+      monitor-pg-init:
+        condition: service_completed_successfully
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+        labels: com.docker.compose.project,com.docker.compose.service
+  pg-exporter3:
+    image: quay.io/prometheuscommunity/postgres-exporter:v0.17.1
+    restart: unless-stopped
+    networks:
+    - pg
+    environment:
+      DATA_SOURCE_URI: 172.28.20.13:5432/chess?sslmode=disable
+      DATA_SOURCE_USER: chess_metrics
+      DATA_SOURCE_PASS_FILE: /run/monitor/password
+    volumes:
+    - monitor_pg:/run/monitor:ro
+    depends_on:
+      monitor-pg-init:
+        condition: service_completed_successfully
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+        labels: com.docker.compose.project,com.docker.compose.service
+  redis-exporter:
+    image: oliver006/redis_exporter:v1.67.0
+    restart: unless-stopped
+    networks:
+    - cache
+    command:
+    - --redis.addr=redis://redis:6379
+    - --redis.password-file=/run/monitor/passwords.json
+    volumes:
+    - monitor_redis:/run/monitor:ro
+    depends_on:
+      monitor-secrets:
+        condition: service_completed_successfully
+      redis:
+        condition: service_started
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+        labels: com.docker.compose.project,com.docker.compose.service
+  frontend-exporter:
+    image: nginx/nginx-prometheus-exporter:1.4.2
+    restart: unless-stopped
+    networks:
+      ui:
+        ipv4_address: 172.28.18.20
+    command:
+    - --nginx.scrape-uri=http://frontend:8081/stub_status
+    depends_on:
+      frontend:
+        condition: service_started
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+        labels: com.docker.compose.project,com.docker.compose.service
+  modsecurity-exporter:
+    image: nginx/nginx-prometheus-exporter:1.4.2
+    restart: unless-stopped
+    networks:
+      waf_mod:
+        ipv4_address: 172.28.16.20
+    command:
+    - --nginx.scrape-uri=http://modsecurity:8081/stub_status
+    depends_on:
+      modsecurity:
+        condition: service_started
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+        labels: com.docker.compose.project,com.docker.compose.service
+  node-exporter:
+    image: prom/node-exporter:v1.9.1
+    restart: unless-stopped
+    pid: host
+    networks:
+    - monitoring
+    volumes:
+    - /proc:/host/proc:ro
+    - /sys:/host/sys:ro
+    - /:/host/root:ro
+    command:
+    - --path.procfs=/host/proc
+    - --path.sysfs=/host/sys
+    - --path.rootfs=/host/root
+    - --collector.filesystem.mount-points-exclude=^/host/root/(dev|proc|sys|var/lib/docker)(/|$)
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+        labels: com.docker.compose.project,com.docker.compose.service
+    security_opt:
+    - no-new-privileges:true
+  metrics-gateway:
+    build:
+      context: ./monitoring
+    restart: unless-stopped
+    command:
+    - python
+    - -u
+    - metrics_gateway.py
+    networks:
+      monitoring:
+        ipv4_address: 172.28.23.2
+      app:
+        ipv4_address: 172.28.12.3
+      dbclient:
+        ipv4_address: 172.28.13.3
+      edge_waf:
+        ipv4_address: 172.28.11.3
+      engine: {}
+      cache: {}
+      pg: {}
+      dcs: {}
+      broker: {}
+      ui: {}
+      waf_mod: {}
+      siem: {}
+    volumes:
+    - backups:/backups:ro
+    cap_drop:
+    - ALL
+    security_opt:
+    - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+        labels: com.docker.compose.project,com.docker.compose.service
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    restart: unless-stopped
+    networks:
+    - monitoring
+    volumes:
+    - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    - ./monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro
+    - prometheus_data:/prometheus
+    command:
+    - --config.file=/etc/prometheus/prometheus.yml
+    - --storage.tsdb.path=/prometheus
+    - --storage.tsdb.retention.time=7d
+    - --storage.tsdb.retention.size=1GB
+    - --web.external-url=https://localhost:9090
+    - --web.listen-address=:9090
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+        labels: com.docker.compose.project,com.docker.compose.service
+  alertmanager:
+    image: prom/alertmanager:v0.28.1
+    restart: unless-stopped
+    networks:
+    - monitoring
+    volumes:
+    - ./monitoring/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+    - alertmanager_data:/alertmanager
+    command:
+    - --config.file=/etc/alertmanager/alertmanager.yml
+    - --storage.path=/alertmanager
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+        labels: com.docker.compose.project,com.docker.compose.service
+  grafana:
+    image: grafana/grafana:11.6.1
+    restart: unless-stopped
+    networks:
+    - monitoring
+    volumes:
+    - grafana_data:/var/lib/grafana
+    - grafana_secrets:/run/grafana:ro
+    - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+    - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD__FILE: /run/grafana/admin_password
+      GF_SERVER_ROOT_URL: https://localhost:3000
+      GF_USERS_ALLOW_SIGN_UP: 'false'
+      GF_AUTH_ANONYMOUS_ENABLED: 'false'
+      GF_SECURITY_COOKIE_SECURE: 'true'
+      GF_ANALYTICS_REPORTING_ENABLED: 'false'
+    depends_on:
+      monitor-secrets:
+        condition: service_completed_successfully
+      prometheus:
+        condition: service_started
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+        labels: com.docker.compose.project,com.docker.compose.service
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.19.9
+    restart: unless-stopped
+    networks:
+    - siem
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: 'false'
+      xpack.security.enrollment.enabled: 'false'
+      node.store.allow_mmap: 'false'
+      ES_JAVA_OPTS: -Xms768m -Xmx768m
+    volumes:
+    - elasticsearch_data:/usr/share/elasticsearch/data
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+        labels: com.docker.compose.project,com.docker.compose.service
+  kibana:
+    image: docker.elastic.co/kibana/kibana:8.19.9
+    restart: unless-stopped
+    networks:
+    - siem
+    environment:
+      ELASTICSEARCH_HOSTS: '["http://elasticsearch:9200"]'
+      SERVER_PUBLICBASEURL: https://localhost:5601
+      NODE_OPTIONS: --max-old-space-size=768
+      TELEMETRY_ENABLED: 'false'
+    depends_on:
+      elasticsearch:
+        condition: service_started
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+        labels: com.docker.compose.project,com.docker.compose.service
+  elk-init:
+    build:
+      context: ./monitoring
+    command:
+    - python
+    - -u
+    - elk-init.py
+    networks:
+    - siem
+    depends_on:
+      elasticsearch:
+        condition: service_started
+      kibana:
+        condition: service_started
+    restart: on-failure
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+        labels: com.docker.compose.project,com.docker.compose.service
+  notifier:
+    build:
+      context: ./monitoring
+    command:
+    - python
+    - -u
+    - notifier.py
+    restart: unless-stopped
+    networks:
+    - siem
+    - monitoring
+    volumes:
+    - notifications_data:/alerts
+    cap_drop:
+    - ALL
+    security_opt:
+    - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+        labels: com.docker.compose.project,com.docker.compose.service
+  logstash:
+    image: docker.elastic.co/logstash/logstash:8.19.9
+    restart: unless-stopped
+    networks:
+    - siem
+    environment:
+      LS_JAVA_OPTS: -Xms512m -Xmx512m
+    volumes:
+    - ./monitoring/logstash/logstash.yml:/usr/share/logstash/config/logstash.yml:ro
+    - ./monitoring/logstash/pipeline.conf:/usr/share/logstash/pipeline/logstash.conf:ro
+    - logstash_data:/usr/share/logstash/data
+    depends_on:
+      elk-init:
+        condition: service_completed_successfully
+      notifier:
+        condition: service_started
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+        labels: com.docker.compose.project,com.docker.compose.service
+  filebeat:
+    image: docker.elastic.co/beats/filebeat:8.19.9
+    user: 0:0
+    restart: unless-stopped
+    networks:
+    - siem
+    command:
+    - filebeat
+    - -e
+    - --strict.perms=false
+    volumes:
+    - ./monitoring/filebeat.yml:/usr/share/filebeat/filebeat.yml:ro
+    - filebeat_daemon_logs:/var/lib/docker/containers:ro
+    - modsecurity_audit:/audit/modsecurity:ro
+    - filebeat_data:/usr/share/filebeat/data
+    depends_on:
+      logstash:
+        condition: service_started
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+        labels: com.docker.compose.project,com.docker.compose.service
+    security_opt:
+    - no-new-privileges:true
+  elasticsearch-exporter:
+    image: quay.io/prometheuscommunity/elasticsearch-exporter:v1.8.0
+    restart: unless-stopped
+    networks:
+    - siem
+    command:
+    - --es.uri=http://elasticsearch:9200
+    - --es.all
+    - --es.indices
+    depends_on:
+      elasticsearch:
+        condition: service_started
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+        labels: com.docker.compose.project,com.docker.compose.service
+  monitor-ui:
+    image: nginx:1.28-alpine
+    user: 0:0
+    restart: unless-stopped
+    networks:
+      monitor_admin: {}
+      monitoring:
+        ipv4_address: 172.28.23.20
+      siem: {}
+    ports:
+    - 127.0.0.1:3000:3000
+    - 127.0.0.1:9090:9090
+    - 127.0.0.1:5601:5601
+    volumes:
+    - ./monitoring/admin-nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    - edge_secrets:/run/chess-secrets:ro
+    - monitor_auth:/run/monitor-auth:ro
+    depends_on:
+      monitor-secrets:
+        condition: service_completed_successfully
+      grafana:
+        condition: service_started
+      prometheus:
+        condition: service_started
+      kibana:
+        condition: service_started
+      notifier:
+        condition: service_started
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+        labels: com.docker.compose.project,com.docker.compose.service
+networks:
+  monitoring:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+      - subnet: 172.28.23.0/24
+        ip_range: 172.28.23.128/25
+  siem:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+      - subnet: 172.28.24.0/24
+        ip_range: 172.28.24.128/25
+  monitor_admin:
+    driver: bridge
+    internal: false
+    ipam:
+      config:
+      - subnet: 172.28.25.0/24
+        ip_range: 172.28.25.128/25
+volumes:
+  grafana_secrets: {}
+  monitor_auth: {}
+  monitor_pg: {}
+  monitor_redis: {}
+  prometheus_data: {}
+  grafana_data: {}
+  alertmanager_data: {}
+  elasticsearch_data: {}
+  logstash_data: {}
+  filebeat_data: {}
+  modsecurity_audit: {}
+  # Источник тома находится на хосте Docker daemon.
+  filebeat_daemon_logs:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind,ro
+      device: ${CHESS_DOCKER_LOG_DIR:-/var/lib/docker/containers}
+  notifications_data: {}

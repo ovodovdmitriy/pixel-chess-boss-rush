@@ -1,0 +1,769 @@
+name: chesssite
+services:
+  secrets:
+    build:
+      context: .
+      dockerfile: infra/Dockerfile.secrets
+    network_mode: none
+    volumes:
+    - master_secrets:/secrets
+    - app_secrets:/app-secrets
+    - worker_secrets:/worker-secrets
+    - db_secrets:/db-secrets
+    - bootstrap_secrets:/bootstrap-secrets
+    - rabbit_secrets:/rabbit-secrets
+    - redis_secrets:/redis-secrets
+    - backup_secrets:/backup-secrets
+    - edge_secrets:/edge-secrets
+  etcd1:
+    image: quay.io/coreos/etcd:v3.5.21
+    hostname: etcd1
+    restart: unless-stopped
+    networks:
+    - dcs
+    command:
+    - /usr/local/bin/etcd
+    - --name
+    - etcd1
+    - --data-dir
+    - /etcd-data
+    - --listen-client-urls
+    - http://0.0.0.0:2379
+    - --advertise-client-urls
+    - http://etcd1:2379
+    - --listen-peer-urls
+    - http://0.0.0.0:2380
+    - --initial-advertise-peer-urls
+    - http://etcd1:2380
+    - --initial-cluster
+    - etcd1=http://etcd1:2380,etcd2=http://etcd2:2380,etcd3=http://etcd3:2380
+    - --initial-cluster-state
+    - new
+    - --initial-cluster-token
+    - chess-dcs
+    volumes:
+    - etcd1_data:/etcd-data
+    healthcheck:
+      test:
+      - CMD
+      - /usr/local/bin/etcdctl
+      - endpoint
+      - health
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 5s
+  etcd2:
+    image: quay.io/coreos/etcd:v3.5.21
+    hostname: etcd2
+    restart: unless-stopped
+    networks:
+    - dcs
+    command:
+    - /usr/local/bin/etcd
+    - --name
+    - etcd2
+    - --data-dir
+    - /etcd-data
+    - --listen-client-urls
+    - http://0.0.0.0:2379
+    - --advertise-client-urls
+    - http://etcd2:2379
+    - --listen-peer-urls
+    - http://0.0.0.0:2380
+    - --initial-advertise-peer-urls
+    - http://etcd2:2380
+    - --initial-cluster
+    - etcd1=http://etcd1:2380,etcd2=http://etcd2:2380,etcd3=http://etcd3:2380
+    - --initial-cluster-state
+    - new
+    - --initial-cluster-token
+    - chess-dcs
+    volumes:
+    - etcd2_data:/etcd-data
+    healthcheck:
+      test:
+      - CMD
+      - /usr/local/bin/etcdctl
+      - endpoint
+      - health
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 5s
+  etcd3:
+    image: quay.io/coreos/etcd:v3.5.21
+    hostname: etcd3
+    restart: unless-stopped
+    networks:
+    - dcs
+    command:
+    - /usr/local/bin/etcd
+    - --name
+    - etcd3
+    - --data-dir
+    - /etcd-data
+    - --listen-client-urls
+    - http://0.0.0.0:2379
+    - --advertise-client-urls
+    - http://etcd3:2379
+    - --listen-peer-urls
+    - http://0.0.0.0:2380
+    - --initial-advertise-peer-urls
+    - http://etcd3:2380
+    - --initial-cluster
+    - etcd1=http://etcd1:2380,etcd2=http://etcd2:2380,etcd3=http://etcd3:2380
+    - --initial-cluster-state
+    - new
+    - --initial-cluster-token
+    - chess-dcs
+    volumes:
+    - etcd3_data:/etcd-data
+    healthcheck:
+      test:
+      - CMD
+      - /usr/local/bin/etcdctl
+      - endpoint
+      - health
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 5s
+  pg1:
+    build: ./postgres
+    hostname: pg1
+    restart: unless-stopped
+    networks:
+      pg:
+        ipv4_address: 172.28.20.11
+      dcs: {}
+    environment:
+      PATRONI_NAME: pg1
+      PATRONI_PG_ADDRESS: 172.28.20.11
+    volumes:
+    - pg1_data:/var/lib/postgresql/data
+    - db_secrets:/run/chess-secrets:ro
+    depends_on:
+      secrets:
+        condition: service_completed_successfully
+      etcd1:
+        condition: service_healthy
+      etcd2:
+        condition: service_healthy
+      etcd3:
+        condition: service_healthy
+    healthcheck:
+      test:
+      - CMD
+      - pg_isready
+      - -U
+      - postgres
+      - -h
+      - 127.0.0.1
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 5s
+  pg2:
+    build: ./postgres
+    hostname: pg2
+    restart: unless-stopped
+    networks:
+      pg:
+        ipv4_address: 172.28.20.12
+      dcs: {}
+    environment:
+      PATRONI_NAME: pg2
+      PATRONI_PG_ADDRESS: 172.28.20.12
+    volumes:
+    - pg2_data:/var/lib/postgresql/data
+    - db_secrets:/run/chess-secrets:ro
+    depends_on:
+      secrets:
+        condition: service_completed_successfully
+      etcd1:
+        condition: service_healthy
+      etcd2:
+        condition: service_healthy
+      etcd3:
+        condition: service_healthy
+    healthcheck:
+      test:
+      - CMD
+      - pg_isready
+      - -U
+      - postgres
+      - -h
+      - 127.0.0.1
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 5s
+  pg3:
+    build: ./postgres
+    hostname: pg3
+    restart: unless-stopped
+    networks:
+      pg:
+        ipv4_address: 172.28.20.13
+      dcs: {}
+    environment:
+      PATRONI_NAME: pg3
+      PATRONI_PG_ADDRESS: 172.28.20.13
+    volumes:
+    - pg3_data:/var/lib/postgresql/data
+    - db_secrets:/run/chess-secrets:ro
+    depends_on:
+      secrets:
+        condition: service_completed_successfully
+      etcd1:
+        condition: service_healthy
+      etcd2:
+        condition: service_healthy
+      etcd3:
+        condition: service_healthy
+    healthcheck:
+      test:
+      - CMD
+      - pg_isready
+      - -U
+      - postgres
+      - -h
+      - 127.0.0.1
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 5s
+  data-proxy:
+    image: haproxy:3.0-alpine
+    restart: unless-stopped
+    networks:
+      pg: {}
+      dbclient:
+        ipv4_address: 172.28.13.2
+    volumes:
+    - ./infra/data-haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+    depends_on:
+      pg1:
+        condition: service_started
+      pg2:
+        condition: service_started
+      pg3:
+        condition: service_started
+  bootstrap:
+    build: ./main
+    command:
+    - python
+    - bootstrap.py
+    restart: on-failure
+    networks:
+    - dbclient
+    volumes:
+    - bootstrap_secrets:/run/chess-secrets:ro
+    - ./postgres/init.sql:/schema/init.sql:ro
+    depends_on:
+      data-proxy:
+        condition: service_started
+      secrets:
+        condition: service_completed_successfully
+  rabbit1:
+    image: rabbitmq:4.1-management
+    hostname: rabbit1
+    restart: unless-stopped
+    networks:
+    - broker
+    entrypoint:
+    - /bin/sh
+    - /rabbit-entrypoint.sh
+    volumes:
+    - rabbit1_data:/var/lib/rabbitmq
+    - rabbit_secrets:/run/chess-secrets:ro
+    - ./infra/rabbit-entrypoint.sh:/rabbit-entrypoint.sh:ro
+    - ./infra/rabbitmq.conf:/etc/rabbitmq/rabbitmq.conf:ro
+    environment:
+      RABBITMQ_NODENAME: rabbit@rabbit1
+    depends_on:
+      secrets:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+      - CMD
+      - rabbitmq-diagnostics
+      - -q
+      - check_running
+      interval: 10s
+      timeout: 5s
+      retries: 45
+      start_period: 5s
+  rabbit2:
+    image: rabbitmq:4.1-management
+    hostname: rabbit2
+    restart: unless-stopped
+    networks:
+    - broker
+    entrypoint:
+    - /bin/sh
+    - /rabbit-entrypoint.sh
+    volumes:
+    - rabbit2_data:/var/lib/rabbitmq
+    - rabbit_secrets:/run/chess-secrets:ro
+    - ./infra/rabbit-entrypoint.sh:/rabbit-entrypoint.sh:ro
+    - ./infra/rabbitmq.conf:/etc/rabbitmq/rabbitmq.conf:ro
+    environment:
+      RABBITMQ_NODENAME: rabbit@rabbit2
+    depends_on:
+      secrets:
+        condition: service_completed_successfully
+      rabbit1:
+        condition: service_healthy
+    healthcheck:
+      test:
+      - CMD
+      - rabbitmq-diagnostics
+      - -q
+      - check_running
+      interval: 10s
+      timeout: 5s
+      retries: 45
+      start_period: 5s
+  rabbit3:
+    image: rabbitmq:4.1-management
+    hostname: rabbit3
+    restart: unless-stopped
+    networks:
+    - broker
+    entrypoint:
+    - /bin/sh
+    - /rabbit-entrypoint.sh
+    volumes:
+    - rabbit3_data:/var/lib/rabbitmq
+    - rabbit_secrets:/run/chess-secrets:ro
+    - ./infra/rabbit-entrypoint.sh:/rabbit-entrypoint.sh:ro
+    - ./infra/rabbitmq.conf:/etc/rabbitmq/rabbitmq.conf:ro
+    environment:
+      RABBITMQ_NODENAME: rabbit@rabbit3
+    depends_on:
+      secrets:
+        condition: service_completed_successfully
+      rabbit1:
+        condition: service_healthy
+    healthcheck:
+      test:
+      - CMD
+      - rabbitmq-diagnostics
+      - -q
+      - check_running
+      interval: 10s
+      timeout: 5s
+      retries: 45
+      start_period: 5s
+  redis:
+    image: redis:7.4-alpine
+    restart: unless-stopped
+    networks:
+      cache:
+        ipv4_address: 172.28.15.2
+    entrypoint:
+    - /bin/sh
+    - /redis.sh
+    volumes:
+    - redis_secrets:/run/chess-secrets:ro
+    - ./infra/redis.sh:/redis.sh:ro
+    depends_on:
+      secrets:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - redis-cli -a "$(cat /run/chess-secrets/redis_pw)" ping | grep PONG
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 5s
+    user: redis
+  engine:
+    build: ./engine
+    restart: unless-stopped
+    networks:
+      engine:
+        ipv4_address: 172.28.14.2
+    healthcheck:
+      test:
+      - CMD
+      - python
+      - -c
+      - import urllib.request; urllib.request.urlopen('http://localhost:8001/health')
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 5s
+  fw1:
+    build:
+      context: .
+      dockerfile: infra/Dockerfile.firewall
+    restart: unless-stopped
+    cap_drop:
+    - ALL
+    cap_add:
+    - NET_ADMIN
+    - NET_RAW
+    networks:
+      app:
+        ipv4_address: 172.28.12.11
+      dbclient: {}
+      engine: {}
+      cache: {}
+    healthcheck:
+      test:
+      - CMD
+      - test
+      - -f
+      - /ready
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 5s
+  main1:
+    build: ./main
+    restart: unless-stopped
+    network_mode: service:fw1
+    volumes:
+    - app_secrets:/run/chess-secrets:ro
+    cap_drop:
+    - ALL
+    security_opt:
+    - no-new-privileges:true
+    depends_on:
+      fw1:
+        condition: service_healthy
+      bootstrap:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+      engine:
+        condition: service_healthy
+  fw2:
+    build:
+      context: .
+      dockerfile: infra/Dockerfile.firewall
+    restart: unless-stopped
+    cap_drop:
+    - ALL
+    cap_add:
+    - NET_ADMIN
+    - NET_RAW
+    networks:
+      app:
+        ipv4_address: 172.28.12.12
+      dbclient: {}
+      engine: {}
+      cache: {}
+    healthcheck:
+      test:
+      - CMD
+      - test
+      - -f
+      - /ready
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 5s
+  main2:
+    build: ./main
+    restart: unless-stopped
+    network_mode: service:fw2
+    volumes:
+    - app_secrets:/run/chess-secrets:ro
+    cap_drop:
+    - ALL
+    security_opt:
+    - no-new-privileges:true
+    depends_on:
+      fw2:
+        condition: service_healthy
+      bootstrap:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+      engine:
+        condition: service_healthy
+  worker:
+    build: ./worker
+    restart: unless-stopped
+    networks:
+    - dbclient
+    - broker
+    volumes:
+    - worker_secrets:/run/chess-secrets:ro
+    depends_on:
+      bootstrap:
+        condition: service_completed_successfully
+      rabbit1:
+        condition: service_healthy
+      rabbit2:
+        condition: service_healthy
+      rabbit3:
+        condition: service_healthy
+      rabbit-init:
+        condition: service_completed_successfully
+  backup:
+    image: postgres:16-bookworm
+    restart: unless-stopped
+    networks:
+    - dbclient
+    volumes:
+    - backup_secrets:/run/chess-secrets:ro
+    - backups:/backups
+    - ./infra/backup.sh:/backup.sh:ro
+    entrypoint:
+    - /bin/sh
+    - /backup.sh
+    depends_on:
+      bootstrap:
+        condition: service_completed_successfully
+  frontend:
+    image: nginx:1.28-alpine
+    restart: unless-stopped
+    volumes:
+    - ./frontend/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    - ./frontend/dist/index.html:/usr/share/nginx/html/index.html:ro
+    networks:
+    - ui
+  app-proxy:
+    image: haproxy:3.0-alpine
+    restart: unless-stopped
+    networks:
+      app:
+        ipv4_address: 172.28.12.2
+      ui: {}
+      mod_app: {}
+    volumes:
+    - ./infra/app-haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+    depends_on:
+      fw1:
+        condition: service_healthy
+      fw2:
+        condition: service_healthy
+      frontend:
+        condition: service_started
+  modsecurity:
+    build: ./waf/modsecurity
+    networks:
+    - waf_mod
+    - mod_app
+    restart: unless-stopped
+    depends_on:
+      app-proxy:
+        condition: service_started
+  waf:
+    build: ./waf
+    networks:
+    - edge_waf
+    - waf_mod
+    restart: unless-stopped
+    depends_on:
+      modsecurity:
+        condition: service_started
+  edge:
+    image: haproxy:3.0-alpine
+    user: 0:0
+    restart: unless-stopped
+    ports:
+    - 8443:8443
+    networks:
+    - edge
+    - edge_waf
+    volumes:
+    - edge_secrets:/run/chess-secrets:ro
+    - ./infra/edge-haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+    - ./infra/deny.lst:/etc/haproxy/deny.lst:ro
+    depends_on:
+      waf:
+        condition: service_started
+      secrets:
+        condition: service_completed_successfully
+  k6:
+    image: grafana/k6:0.57.0
+    profiles:
+    - test
+    networks:
+    - mod_app
+    volumes:
+    - ./tests:/tests:ro
+    command:
+    - run
+    - /tests/load.js
+  probe:
+    image: curlimages/curl:8.12.1
+    profiles:
+    - test
+    networks:
+    - app
+    entrypoint:
+    - curl
+  restore:
+    image: postgres:16-bookworm
+    profiles:
+    - test
+    networks:
+    - dbclient
+    volumes:
+    - bootstrap_secrets:/run/chess-secrets:ro
+    - backups:/backups:ro
+    - ./infra/restore.sh:/restore.sh:ro
+    entrypoint:
+    - /bin/sh
+    - /restore.sh
+  acl-probe:
+    image: curlimages/curl:8.12.1
+    profiles:
+    - test
+    networks:
+      edge:
+        ipv4_address: 172.28.10.250
+    entrypoint:
+    - curl
+  rabbit-init:
+    build: ./worker
+    command:
+    - python
+    - -u
+    - cluster_check.py
+    restart: on-failure
+    networks:
+    - broker
+    volumes:
+    - worker_secrets:/run/chess-secrets:ro
+    depends_on:
+      rabbit1:
+        condition: service_healthy
+      rabbit2:
+        condition: service_healthy
+      rabbit3:
+        condition: service_healthy
+  waf-probe:
+    image: curlimages/curl:8.12.1
+    profiles:
+    - test
+    networks:
+      edge:
+        ipv4_address: 172.28.10.251
+    entrypoint:
+    - curl
+  smoke:
+    build: ./main
+    profiles:
+    - test
+    networks:
+    - mod_app
+    volumes:
+    - ./tests:/tests:ro
+    - bootstrap_secrets:/run/chess-secrets:ro
+    command:
+    - python
+    - /tests/smoke.py
+networks:
+  edge:
+    driver: bridge
+    internal: false
+    ipam:
+      config:
+      - subnet: 172.28.10.0/24
+        ip_range: 172.28.10.128/25
+  edge_waf:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+      - subnet: 172.28.11.0/24
+        ip_range: 172.28.11.128/25
+  app:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+      - subnet: 172.28.12.0/24
+        ip_range: 172.28.12.128/25
+  dbclient:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+      - subnet: 172.28.13.0/24
+        ip_range: 172.28.13.128/25
+  engine:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+      - subnet: 172.28.14.0/24
+        ip_range: 172.28.14.128/25
+  cache:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+      - subnet: 172.28.15.0/24
+        ip_range: 172.28.15.128/25
+  waf_mod:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+      - subnet: 172.28.16.0/24
+        ip_range: 172.28.16.128/25
+  mod_app:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+      - subnet: 172.28.17.0/24
+        ip_range: 172.28.17.128/25
+  ui:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+      - subnet: 172.28.18.0/24
+        ip_range: 172.28.18.128/25
+  pg:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+      - subnet: 172.28.20.0/24
+        ip_range: 172.28.20.128/25
+  dcs:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+      - subnet: 172.28.21.0/24
+        ip_range: 172.28.21.128/25
+  broker:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+      - subnet: 172.28.22.0/24
+        ip_range: 172.28.22.128/25
+volumes:
+  master_secrets: {}
+  app_secrets: {}
+  worker_secrets: {}
+  db_secrets: {}
+  bootstrap_secrets: {}
+  rabbit_secrets: {}
+  redis_secrets: {}
+  backup_secrets: {}
+  edge_secrets: {}
+  pg1_data: {}
+  pg2_data: {}
+  pg3_data: {}
+  etcd1_data: {}
+  etcd2_data: {}
+  etcd3_data: {}
+  rabbit1_data: {}
+  rabbit2_data: {}
+  rabbit3_data: {}
+  backups: {}

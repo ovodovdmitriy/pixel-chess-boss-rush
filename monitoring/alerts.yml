@@ -1,0 +1,38 @@
+groups:
+  - name: chess-technical
+    rules:
+      - alert: ChessComponentUnavailable
+        expr: up{job=~"backend|engine|worker|waf|postgres|redis|rabbitmq|haproxy|nginx|patroni|etcd|siem|monitoring|firewall|linux|backup|alertmanager"} == 0
+        for: 20s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Component {{ $labels.instance }} is unavailable"
+      - alert: ChessPostgresConnectionFailed
+        expr: pg_up == 0
+        for: 20s
+        labels:
+          severity: critical
+        annotations:
+          summary: "PostgreSQL exporter cannot connect to {{ $labels.instance }}"
+      - alert: ChessRedisConnectionFailed
+        expr: redis_up == 0
+        for: 20s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Redis exporter cannot connect"
+      - alert: ChessNginxConnectionFailed
+        expr: nginx_up == 0
+        for: 20s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Nginx exporter cannot connect to {{ $labels.instance }}"
+      - alert: ChessBackupStale
+        expr: (time() - chess_backup_last_success_timestamp_seconds > 93600)
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Last backup is older than 26 hours"

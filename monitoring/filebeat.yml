@@ -1,0 +1,36 @@
+filebeat.inputs:
+  - type: filestream
+    id: chess-docker-json
+    enabled: true
+    paths:
+      - /var/lib/docker/containers/*/*-json.log
+      - /var/lib/docker/containers/*/*-json.log.[1-3]
+    include_lines: ['"com\.docker\.compose\.project"\s*:\s*"chesssite"']
+    prospector.scanner.check_interval: 5s
+    file_identity.native: ~
+    close.on_state_change.inactive: 5m
+  # Audit-журнал дополняет сообщения ModSecurity в stderr.
+  - type: filestream
+    id: chess-modsecurity-audit
+    enabled: true
+    paths:
+      - /audit/modsecurity/modsec-audit.log
+    parsers:
+      - multiline:
+          type: pattern
+          pattern: '^---[A-Za-z0-9]+---A--$'
+          negate: true
+          match: after
+          timeout: 2s
+          max_lines: 100
+    include_lines: ['\[id "10001[01]"\]']
+    fields:
+      chess_source: modsecurity_audit
+    prospector.scanner.check_interval: 5s
+output.logstash:
+  hosts: ["logstash:5044"]
+http.enabled: true
+http.host: 0.0.0.0
+http.port: 5066
+logging.level: info
+logging.to_files: false

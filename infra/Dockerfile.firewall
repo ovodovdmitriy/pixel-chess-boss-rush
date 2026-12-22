@@ -1,0 +1,5 @@
+FROM alpine:3.21
+RUN apk add --no-cache iptables curl python3
+COPY infra/firewall.sh /firewall.sh
+COPY infra/firewall_metrics.py /firewall_metrics.py
+ENTRYPOINT ["/bin/sh","/firewall.sh"]

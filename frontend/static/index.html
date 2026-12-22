@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chess Boss Rush</title>
+<link rel="icon" href="data:,">
+<!-- CSP -->
+<style>/* STYLE */</style>
+</head>
+<body>
+<header class="topbar"><div class="top-inner">
+<a class="brand" href="#" id="home"><span class="brand-icon">♞</span><span>Chess <b>Boss Rush</b></span></a>
+<div class="account" id="account" hidden><span id="user-label"></span><button class="quiet" id="btn-admin" hidden>Пользователи</button><button class="quiet" id="btn-logout">Выйти</button></div>
+</div></header>
+<main class="shell">
+<section id="auth-screen" class="screen">
+  <div class="auth-layout">
+    <div class="auth-intro"><p class="eyebrow">Шахматы против Stockfish</p><h1>Шахматы онлайн</h1><p class="lead">Играйте против Stockfish и отслеживайте свои результаты.</p><div id="preview-board" class="board preview" aria-label="Шахматная доска"></div></div>
+    <div class="panel auth-panel"><h2>Вход в игру</h2><p class="muted">Войдите или создайте аккаунт, чтобы сохранять партии и личные рекорды.</p>
+    <form id="auth-form"><label for="username">Логин</label><input id="username" autocomplete="username" required minlength="3" maxlength="32" pattern="[A-Za-z0-9_]+">
+    <label for="password">Пароль</label><input id="password" type="password" autocomplete="current-password" required minlength="8" maxlength="128">
+    <button class="primary" type="submit" id="btn-login">Войти</button><button type="button" class="outline" id="btn-register">Создать аккаунт</button></form>
+    <p id="auth-msg" role="status" class="message"></p></div>
+  </div>
+</section>
+<section id="boss-select" class="screen" hidden>
+  <div class="page-heading"><div><h1>Новая партия</h1><p class="muted">Выберите сложность. Вы играете белыми.</p></div><div class="pill" id="role-label"></div></div>
+  <div class="lobby-grid">
+    <div class="panel level-panel"><h2>Уровень сложности</h2><div id="levels"></div></div>
+    <div class="lobby-side"><div class="panel"><h2>Ваши партии</h2><div id="active-games"></div></div>
+    <div class="panel"><h2>Лучшее время</h2><div id="speedrun-list"></div></div></div>
+  </div><p class="message" id="lobby-msg" role="status"></p>
+</section>
+<section id="game-screen" class="screen" hidden>
+  <div class="game-nav"><button id="btn-back" class="quiet">← Все партии</button><span id="game-title" class="muted"></span></div>
+  <div class="game-layout">
+    <div class="board-column">
+      <div class="player-row"><span class="avatar dark-piece">♞</span><div><b>Stockfish</b><span id="bot-label" class="muted small"></span></div><span class="side-label">Чёрные</span></div>
+      <div id="board" class="board" aria-label="Игровая шахматная доска"></div>
+      <div class="player-row"><span class="avatar">♙</span><div><b id="white-label"></b><span class="muted small">Белые</span></div><time id="timer">00:00</time></div>
+    </div>
+    <aside class="panel game-panel">
+      <div class="status-block"><span class="status-dot" id="status-dot"></span><div><p id="game-status" role="status">Ваш ход</p><span id="game-hint" class="muted small">Выберите фигуру</span></div></div>
+      <div class="history-heading"><h2>Ходы</h2><span id="move-count" class="muted small">0</span></div>
+      <div id="history" class="history" aria-label="История ходов"></div>
+      <div class="game-actions"><button class="outline" id="btn-flip">Перевернуть доску</button><button class="danger" id="btn-resign">Сдаться</button></div>
+      <p class="message" id="game-msg" role="alert"></p>
+    </aside>
+  </div>
+</section>
+<section id="admin-screen" class="screen" hidden><div class="page-heading"><div><h1>Пользователи</h1><p class="muted">Управление ролями доступа.</p></div><button id="btn-admin-back" class="outline">Назад</button></div><div class="panel" id="users"></div><p id="admin-msg" class="message" role="status"></p></section>
+</main>
+<footer>Chess Boss Rush · учебный проект <span>Фигуры: Cburnett / Wikimedia Commons, CC BY-SA 3.0</span></footer>
+<dialog id="promotion"><h2>Превращение пешки</h2><div id="promotion-options"></div><button class="outline" id="cancel-promotion">Отмена</button></dialog>
+<script>/* PIECES */
+/* SCRIPT */</script>
+</body></html>

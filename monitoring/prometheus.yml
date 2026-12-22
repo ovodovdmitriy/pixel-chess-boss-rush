@@ -1,0 +1,263 @@
+global:
+  scrape_interval: 10s
+  scrape_timeout: 6s
+  evaluation_interval: 10s
+rule_files:
+- /etc/prometheus/alerts.yml
+alerting:
+  alertmanagers:
+  - static_configs:
+    - targets:
+      - alertmanager:9093
+scrape_configs:
+- job_name: linux
+  static_configs:
+  - targets:
+    - metrics-gateway:9115
+    labels:
+      instance: node
+  relabel_configs:
+  - source_labels:
+    - instance
+    target_label: __metrics_path__
+    replacement: /metrics/${1}
+- job_name: backend
+  static_configs:
+  - targets:
+    - metrics-gateway:9115
+    labels:
+      instance: main1
+  - targets:
+    - metrics-gateway:9115
+    labels:
+      instance: main2
+  relabel_configs:
+  - source_labels:
+    - instance
+    target_label: __metrics_path__
+    replacement: /metrics/${1}
+- job_name: firewall
+  static_configs:
+  - targets:
+    - metrics-gateway:9115
+    labels:
+      instance: fw1
+  - targets:
+    - metrics-gateway:9115
+    labels:
+      instance: fw2
+  relabel_configs:
+  - source_labels:
+    - instance
+    target_label: __metrics_path__
+    replacement: /metrics/${1}
+- job_name: engine
+  static_configs:
+  - targets:
+    - metrics-gateway:9115
+    labels:
+      instance: engine
+  relabel_configs:
+  - source_labels:
+    - instance
+    target_label: __metrics_path__
+    replacement: /metrics/${1}
+- job_name: worker
+  static_configs:
+  - targets:
+    - metrics-gateway:9115
+    labels:
+      instance: worker
+  relabel_configs:
+  - source_labels:
+    - instance
+    target_label: __metrics_path__
+    replacement: /metrics/${1}
+- job_name: waf
+  static_configs:
+  - targets:
+    - metrics-gateway:9115
+    labels:
+      instance: waf
+  relabel_configs:
+  - source_labels:
+    - instance
+    target_label: __metrics_path__
+    replacement: /metrics/${1}
+- job_name: postgres
+  static_configs:
+  - targets:
+    - metrics-gateway:9115
+    labels:
+      instance: pg1
+  - targets:
+    - metrics-gateway:9115
+    labels:
+      instance: pg2
+  - targets:
+    - metrics-gateway:9115
+    labels:
+      instance: pg3
+  relabel_configs:
+  - source_labels:
+    - instance
+    target_label: __metrics_path__
+    replacement: /metrics/${1}
+- job_name: patroni
+  static_configs:
+  - targets:
+    - metrics-gateway:9115
+    labels:
+      instance: patroni1
+  - targets:
+    - metrics-gateway:9115
+    labels:
+      instance: patroni2
+  - targets:
+    - metrics-gateway:9115
+    labels:
+      instance: patroni3
+  relabel_configs:
+  - source_labels:
+    - instance
+    target_label: __metrics_path__
+    replacement: /metrics/${1}
+- job_name: etcd
+  static_configs:
+  - targets:
+    - metrics-gateway:9115
+    labels:
+      instance: etcd1
+  - targets:
+    - metrics-gateway:9115
+    labels:
+      instance: etcd2
+  - targets:
+    - metrics-gateway:9115
+    labels:
+      instance: etcd3
+  relabel_configs:
+  - source_labels:
+    - instance
+    target_label: __metrics_path__
+    replacement: /metrics/${1}
+- job_name: rabbitmq
+  static_configs:
+  - targets:
+    - metrics-gateway:9115
+    labels:
+      instance: rabbit1
+  - targets:
+    - metrics-gateway:9115
+    labels:
+      instance: rabbit2
+  - targets:
+    - metrics-gateway:9115
+    labels:
+      instance: rabbit3
+  relabel_configs:
+  - source_labels:
+    - instance
+    target_label: __metrics_path__
+    replacement: /metrics/${1}
+- job_name: redis
+  static_configs:
+  - targets:
+    - metrics-gateway:9115
+    labels:
+      instance: redis
+  relabel_configs:
+  - source_labels:
+    - instance
+    target_label: __metrics_path__
+    replacement: /metrics/${1}
+- job_name: haproxy
+  static_configs:
+  - targets:
+    - metrics-gateway:9115
+    labels:
+      instance: edge
+  - targets:
+    - metrics-gateway:9115
+    labels:
+      instance: app-proxy
+  - targets:
+    - metrics-gateway:9115
+    labels:
+      instance: data-proxy
+  relabel_configs:
+  - source_labels:
+    - instance
+    target_label: __metrics_path__
+    replacement: /metrics/${1}
+- job_name: nginx
+  static_configs:
+  - targets:
+    - metrics-gateway:9115
+    labels:
+      instance: frontend
+  - targets:
+    - metrics-gateway:9115
+    labels:
+      instance: modsecurity
+  relabel_configs:
+  - source_labels:
+    - instance
+    target_label: __metrics_path__
+    replacement: /metrics/${1}
+- job_name: backup
+  static_configs:
+  - targets:
+    - metrics-gateway:9115
+    labels:
+      instance: backup
+  relabel_configs:
+  - source_labels:
+    - instance
+    target_label: __metrics_path__
+    replacement: /metrics/${1}
+- job_name: siem
+  static_configs:
+  - targets:
+    - metrics-gateway:9115
+    labels:
+      instance: elasticsearch
+  - targets:
+    - metrics-gateway:9115
+    labels:
+      instance: logstash
+  - targets:
+    - metrics-gateway:9115
+    labels:
+      instance: filebeat
+  - targets:
+    - metrics-gateway:9115
+    labels:
+      instance: kibana
+  - targets:
+    - metrics-gateway:9115
+    labels:
+      instance: notifier
+  relabel_configs:
+  - source_labels:
+    - instance
+    target_label: __metrics_path__
+    replacement: /metrics/${1}
+- job_name: prometheus
+  static_configs:
+  - targets:
+    - prometheus:9090
+- job_name: alertmanager
+  static_configs:
+  - targets:
+    - alertmanager:9093
+- job_name: monitoring
+  static_configs:
+  - targets: [metrics-gateway:9115]
+    labels: {instance: grafana}
+  - targets: [metrics-gateway:9115]
+    labels: {instance: monitor-ui}
+  relabel_configs:
+  - source_labels: [instance]
+    target_label: __metrics_path__
+    replacement: /metrics/${1}

@@ -1,0 +1,99 @@
+# Documentation
+*.md
+!README.md
+!**/README.md
+
+# Local overrides
+*.override
+*.override.yml
+*.override.yaml
+!docker-compose.override.yml
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+ENV/
+
+# JavaScript
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+secrets/
+*.secret
+
+# Certificates and private keys
+*.crt
+*.cer
+*.key
+*.pem
+*.csr
+*.crl
+*.p12
+*.pfx
+*.jks
+
+# Databases and backups
+postgres_data/
+pg_data/
+redis_data/
+rabbitmq_data/
+docker-data/
+backups/
+*.dump
+*.db
+*.sqlite
+*.sqlite3
+
+# Build artifacts
+build/
+dist/
+!frontend/dist/
+!frontend/dist/**
+
+# Logs and temporary files
+logs/
+*.log
+*.tmp
+*.bak
+*.old
+*.swp
+*.swo
+*~
+k6-result.txt
+
+# Archives
+*.zip
+*.rar
+*.tar
+*.tar.gz
+*.7z
+
+# IDE
+.idea/
+.vscode/
+.history/
+
+# Operating system
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Test reports
+.coverage
+coverage/
+htmlcov/
+test-results/
+playwright-report/
