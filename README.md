@@ -103,14 +103,6 @@ python3 frontend/bundle.py frontend/dist
 docker compose up -d --no-build --no-deps --force-recreate frontend
 ```
 
-## Проверки и документация
-
-- [DEFENSE.md](DEFENSE.md) — порядок демонстрации всех десяти этапов.
-- [SECURITY.md](SECURITY.md) — сегментация, RBAC, TLS, WAF.
-- [RELIABILITY.md](RELIABILITY.md) — отказоустойчивость и целевые показатели.
-- [MONITORING.md](MONITORING.md) — Prometheus, Grafana и ELK.
-- [TEST_REPORT.md](TEST_REPORT.md) — результаты испытаний и ограничения.
-- [ASSETS.md](ASSETS.md) — лицензия шахматных фигур.
 
 ## Обслуживание
 
